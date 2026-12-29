@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video robot</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>{% set all = 'youtube' in on and 'tiktok' in on %}
+{% macro act(what, text, cls='', extra='') %}<form method="post" class="in"><input type="hidden" name="do" value="{{ what }}">{{ extra|safe }}<button class="{{ cls }}">{{ text }}</button></form>{% endmacro %}
+<main>
+<header><div><h1>Video robot</h1><p class="by">for Don't Melt!</p></div>
+<span class="pill {{ 'off' if s.paused or not on else 'go' }}">{{ 'Paused' if s.paused else 'Not connected yet' if not on else 'Running' }}</span></header>
+<p id="now" class="now" role="status" {% if not doing.now %}hidden{% endif %}>{{ doing.now }}</p>
+{% if s.error %}<p class="bad" role="alert">{{ s.error }}</p>{% endif %}
+{% for k, e in (s.number_error or {}).items() %}<p class="bad" role="alert">{{ places[k] }}: {{ e }}</p>{% endfor %}
+{% if not disk %}<p class="bad" role="alert"><b>Add a volume on Railway, or this page forgets everything.</b> On your project: right-click the empty space, Volume, pick this service, and type <code>/data</code> as the mount path. Then press Deploy.</p>{% endif %}
+
+<section id="tiktok" class="card step"><details {% if 'tiktok' not in on %}open{% endif %}><summary><i class="dot {{ 'ok' if 'tiktok' in on }}"></i><h2>TikTok</h2><span>{{ s.buffer.name if s.buffer else 'not connected' }}</span></summary>
+{% if s.buffer_error %}<p class="bad" role="alert">{{ s.buffer_error }}</p>{% endif %}
+{% if s.buffer %}<p>Videos go to TikTok through Buffer.</p>{{ act('forget', 'Disconnect TikTok', 'quiet', '<input type="hidden" name="which" value="buffer">') }}
+{% else %}<p>TikTok doesn't let small programs post by themselves, so this goes through Buffer. Its free plan is enough.</p>
+<ol><li>Make a free account at <a href="https://buffer.com" target="_blank" rel="noopener">buffer.com</a> and connect your TikTok in it.</li><li>Open <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer's API page</a> and make a key. Tick everything under <b>account</b>, <b>posts</b> and <b>assets</b>, then copy the key.</li><li>Paste it here.</li></ol>
+<form method="post"><input type="hidden" name="do" value="buffer"><label>Buffer key<input name="key" required autocomplete="off" spellcheck="false"></label><button>Connect TikTok</button></form>{% endif %}</details></section>
+
+<section id="youtube" class="card step"><details {% if 'youtube' not in on %}open{% endif %}><summary><i class="dot {{ 'ok' if 'youtube' in on }}"></i><h2>YouTube</h2><span>{{ s.google.channel if s.google else 'not connected' }}</span></summary>
+{% if s.google_error %}<p class="bad" role="alert">{{ s.google_error }}</p>{% endif %}
+{% if wait %}<p>Open <a href="{{ wait.url }}" target="_blank" rel="noopener">{{ wait.url|replace('https://www.', '')|replace('https://', '') }}</a> and type this code:</p><p class="code">{{ wait.code }}</p>
+<p>Pick the account your channel is on. Google will say it hasn't checked this app: that's normal, it is your own. Press <b>Advanced</b>, then <b>Go to</b> your app, and allow it. This page notices by itself.</p>{{ act('stop', 'Cancel', 'quiet') }}
+{% elif s.google %}<p>Videos go straight to your channel.</p>{{ act('forget', 'Disconnect YouTube', 'quiet', '<input type="hidden" name="which" value="google">') }}
+{% else %}<p>Google wants every program to have an ID. It's free. Use the Google account your channel is on.</p>
+<ol><li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Make a project</a>. Any name works.</li>
+<li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and press <b>Enable</b>.</li>
+<li>Open <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a>, press <b>Get started</b>, and fill it in. For audience, pick <b>External</b>.</li>
+<li>Open <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Audience</a> and press <b>Publish app</b>. If you skip this, Google signs the robot out every 7 days.</li>
+<li>Open <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clients</a>, press <b>Create client</b>, and pick <b>TVs and Limited Input devices</b>. Copy the Client ID and the Client secret into these boxes right away: Google shows the secret only once.</li></ol>
+<form method="post"><input type="hidden" name="do" value="google"><label>Client ID<input name="id" required autocomplete="off" spellcheck="false"></label><label>Client secret<input name="secret" required autocomplete="off" spellcheck="false"></label><button>Connect YouTube</button></form>{% endif %}</details></section>
+
+<section class="card"><h2>Coming up</h2>
+{% if not next %}<p>{{ 'Nothing yet. Connect TikTok or YouTube and the first videos are made right away.' if not on else 'It is paused.' if s.paused else 'The next videos are being made. Each one takes a minute or two.' }}</p>
+{% else %}<ul class="list">{% for p in next %}<li><div><b>{{ p.title }}</b><span>{{ p.at|time }} · {{ names[p.idea] }}</span></div><div class="tags">{% for k, n in places.items() if k in on or p[k] %}{% set x = p[k] or {} %}<span class="tag {{ 'ok' if x.id else 'no' if x.error }}" {% if x.error %}title="{{ x.error }}"{% endif %}>{{ n }}</span>{% endfor %}</div>{% for k, n in places.items() if p[k] and p[k].error %}<p class="why">{{ n }}: {{ p[k].error }}</p>{% endfor %}</li>{% endfor %}</ul><p class="small">Green means it's already handed over and goes out by itself at that time. Times are Central time.</p>{% endif %}</section>
+
+<section class="card"><h2>What people like</h2>
+{% if likes|length < 3 %}<p>Not enough numbers yet. YouTube's show up after a few hours, TikTok's take about a day. Until then it tries one of everything.</p>
+{% else %}<table><thead><tr><th>Kind of video</th>{% for n in places.values() %}<th>{{ n }}</th>{% endfor %}</tr></thead><tbody>{% for r in likes %}<tr><th scope="row">{{ r.name }}<span>{{ r.n }} posted</span></th>{% for k in places %}<td>{% if r[k] %}<span class="bar {{ r[k].way }}" style="--w:{{ r[k].wide }}%"></span>{{ '%.1f'|format(r[k].x) }}x{% else %}<span class="small">no numbers</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table><p class="small">1.0x is a normal video for you. It counts views, and likes, comments and shares count extra. It makes more of what's at the top, and still tries the others now and then.</p>{% endif %}</section>
+
+<section class="card"><h2>Posted</h2>
+{% if not past %}<p>Nothing has gone out yet.</p>{% else %}<p class="total">{% for k, n in places.items() %}<span><b>{{ total[k]|short }}</b> views on {{ n }}</span>{% endfor %}</p>
+<ul class="list">{% for p in past %}<li><div><b>{% if p.youtube and p.youtube.id %}<a href="https://www.youtube.com/shorts/{{ p.youtube.id }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</b><span>{{ p.at|time }} · {{ names[p.idea] }}</span></div><div class="tags">{% for k, n in places.items() if p[k] %}{% set x = p[k] %}<span class="tag {{ 'no' if x.error }}">{{ n }} {{ x.stats.views|short if x.stats else 'failed' if x.error else '' }}</span>{% endfor %}</div></li>{% endfor %}</ul>{% endif %}</section>
+
+<section id="test" class="card"><h2>Try it</h2><p>Makes one video and shows it here. It isn't posted anywhere.</p>
+{% if doing.test_error %}<p class="bad" role="alert">{{ doing.test_error }}</p>{% endif %}
+<video id="film" controls playsinline preload="metadata" {% if doing.test %}src="/test.mp4?{{ doing.test }}"{% else %}hidden{% endif %}></video>{{ act('test', 'Make a test video') }}</section>
+
+<section class="card"><h2>Settings</h2>
+<form method="post" class="row"><input type="hidden" name="do" value="many"><label>Videos a day<input type="number" name="many" min="1" max="10" value="{{ s.per_day or 10 }}"></label><button class="quiet">Save</button></form>
+<p class="small">If views drop hard, try fewer. Both apps can hold back accounts that post a lot of similar videos.</p>
+<div class="row">{{ act('pause', 'Start again' if s.paused else 'Pause', 'quiet') }}{{ act('out', 'Log out', 'quiet') }}</div>{% if s.paused %}<p class="small">Videos that are already handed over still go out.</p>{% endif %}</section>
+</main>
+<script>
+const before = JSON.stringify({{ key|tojson }}), film = document.getElementById('film'), now = document.getElementById('now')
+let sent; addEventListener('submit', () => sent = true) // a button was pressed: don't get in its way
+async function look() { try { const r = await fetch('/status'); if (r.status == 403 && !sent) return location.reload(); const j = await r.json(); now.hidden = !j.now; now.textContent = j.now
+  if (JSON.stringify(j.key) != before && !sent && film.paused && document.activeElement.tagName != 'INPUT') return location.reload() } catch {} setTimeout(look, 4000) }
+look()
+</script></body></html>

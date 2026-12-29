@@ -1,0 +1,112 @@
+RARITY|Exclusive|78ffe2|148ca0
+RARITY|Legendary|ffde54|f58c1e
+RARITY|VIP|ff82dc|b01e96
+RARITY|Common|b0c2d4|687c96
+RARITY|Epic|e182ff|883cd7
+RARITY|Mythic|ff6e78|be143c
+RARITY|Uncommon|78e664|28963c
+RARITY|Rare|5ac8ff|286ee6
+ICE|Farm|Farm Ice|250|d6423c|ffd660
+ICE|Sports|Sports Ice|350|42ba5c|ffffff
+ICE|Ocean|Ocean Ice|500|288ce2|dcf8ff
+ICE|Holiday|Holiday Ice|700|ce2634|ffffff
+ICE|Snack|Snack Ice|900|ff82ba|683c2a
+ICE|Jungle|Jungle Ice|1200|4aaa4a|7a4e30
+ICE|Spooky|Spooky Ice|1500|f6801e|462c6e
+ICE|Dino|Dino Ice|2000|40bea0|fff0d6
+ICE|Kingdom|Kingdom Ice|2700|7886aa|ffcd3c
+ICE|Space|Space Ice|3500|343082|c4cede
+ICE|Legend|Legend Ice|4500|46c8f0|ffcd3c
+ICE|Mythic|Mythic Ice|6000|c446e6|ffeb82
+SKIN|Classic|Classic|Common|-|-
+SKIN|Moo|Moo|Common|Farm|40
+SKIN|Oink|Oink|Common|Farm|28
+SKIN|Peep|Peep|Common|Farm|18
+SKIN|Woolly|Woolly|Uncommon|Farm|10
+SKIN|Scarecrow|Scarecrow|Rare|Farm|4
+SKIN|Striker|Top Striker|Common|Sports|40
+SKIN|Dunker|Slam Dunk|Common|Sports|28
+SKIN|Goalie|Goalie|Uncommon|Sports|18
+SKIN|Boxer|Haymaker|Uncommon|Sports|10
+SKIN|Champion|Gold Medal|Rare|Sports|4
+SKIN|Puffer|Puffer|Common|Ocean|40
+SKIN|Crabby|Crabby|Uncommon|Ocean|28
+SKIN|Captain|Captain|Uncommon|Ocean|18
+SKIN|Sharky|Sharky|Rare|Ocean|10
+SKIN|Kraken|Kraken Jr|Rare|Ocean|4
+SKIN|Cocoa|Cozy Cocoa|Uncommon|Holiday|40
+SKIN|Mint|Mint Chip|Uncommon|Holiday|28
+SKIN|Strawberry|Sundae|Uncommon|Holiday|18
+SKIN|Gingerbread|Gingerbread|Rare|Holiday|10
+SKIN|Santa|Santa Snow|Rare|Holiday|4
+SKIN|Popcorn|Popcorn|Uncommon|Snack|40
+SKIN|Melon|Melon Cool|Uncommon|Snack|28
+SKIN|Donut|Sprinkles|Rare|Snack|18
+SKIN|Sushi|Sushi Roll|Rare|Snack|10
+SKIN|Burger|Burger Boss|Epic|Snack|4
+SKIN|Froggy|Froggy|Uncommon|Jungle|40
+SKIN|Bananas|Bananas|Uncommon|Jungle|28
+SKIN|Toucan|Toucan|Rare|Jungle|18
+SKIN|Tiger|Tiger|Rare|Jungle|10
+SKIN|Lion|Big Mane|Epic|Jungle|4
+SKIN|Boo|Boo|Uncommon|Spooky|40
+SKIN|Jack|Jack Frost|Rare|Spooky|28
+SKIN|Mummy|Mummy|Rare|Spooky|18
+SKIN|Count|Count Frost|Epic|Spooky|10
+SKIN|Grim|Grim Freeze|Epic|Spooky|4
+SKIN|Rexy|Rexy|Rare|Dino|40
+SKIN|Trike|Trike|Rare|Dino|28
+SKIN|Stego|Stego|Rare|Dino|18
+SKIN|Ptero|Ptero|Epic|Dino|10
+SKIN|Fossil|Living Fossil|Legendary|Dino|4
+SKIN|Knight|Sir Shiver|Rare|Kingdom|40
+SKIN|Archer|Arrowhead|Rare|Kingdom|28
+SKIN|Jester|Jingles|Epic|Kingdom|18
+SKIN|Wizard|Frostbeard|Epic|Kingdom|10
+SKIN|Dragon|Emberwing|Legendary|Kingdom|4
+SKIN|Astro|Moonwalker|Rare|Space|40
+SKIN|Martian|Martian|Epic|Space|28
+SKIN|Saucer|Saucer Pilot|Epic|Space|18
+SKIN|Saturn|Saturnia|Legendary|Space|10
+SKIN|Void|Black Hole|Legendary|Space|4
+SKIN|Penguin|DJ Waddles|Epic|Legend|40
+SKIN|Snowbot|Snowbot|Epic|Legend|28
+SKIN|Magma|Magma|Epic|Legend|18
+SKIN|Galaxy|Galaxy|Legendary|Legend|10
+SKIN|King|Snow King|Legendary|Legend|4
+SKIN|Unicorn|Stardust|Epic|Mythic|40
+SKIN|Yeti|Big Yeti|Epic|Mythic|28
+SKIN|Kitsune|Foxfire|Legendary|Mythic|18
+SKIN|Phoenix|Phoenix|Legendary|Mythic|10
+SKIN|Storm|Storm Lord|Mythic|Mythic|4
+SKIN|Polar|Polar Pal|Epic|-|daily
+SKIN|VIPDiamond|Diamond Deluxe|VIP|-|vip
+SKIN|VIPMidnight|Midnight Royale|VIP|-|vip
+SKIN|VIPShred|Powder Pro|VIP|-|vip
+SKIN|VIPJet|Jetpack Jack|VIP|-|vip
+SKIN|Ninja|Shadow Ninja|Exclusive|-|robux
+SKIN|Disco|Disco Frost|Exclusive|-|robux
+SKIN|Gilded|Solid Gold|Exclusive|-|robux
+SKIN|Frostfang|Frostfang|Exclusive|-|robux
+SUN|Sunny|Sunny|0|ffcd3c|ffa028
+SUN|Cool|Cool Dude|200|ffd746|ff8c32
+SUN|Flower|Sunflower|250|7a4a28|ffc832
+SUN|Angry|Hothead|300|ff5c32|c81e1e
+SUN|Sprinkle|Sprinkles|350|ecb474|ff82be
+SUN|Pizza|Pizza Party|400|d68e46|e85a32
+SUN|Kitty|Kitty|450|ff9e40|ffe0aa
+SUN|Blue|Blue Giant|500|5abeff|2864ff
+SUN|Pirate|Captain Blaze|550|ffc446|dc3c28
+SUN|Pumpkin|Jack-o-Sun|650|f67c1c|50aa46
+SUN|Robot|Sunbot|700|bac6d8|3cc8dc
+SUN|Moon|Sleepy Moon|800|d6dad2|6e82d2
+SUN|Eclipse|Eclipse|900|1e1a28|ff9628
+SUN|Disco|Disco Sun|1100|bec8de|ec5adc
+SUN|Pixel|Retro Pixel|1200|ffdc3c|ff6eb4
+SUN|Lava|Meltdown|1400|423038|ff5418
+SUN|Cold|Cold Sun|1600|78ceff|d8f4ff
+SUN|Rainbow|Rainbow Burst|2000|ffe25a|ff6e96
+SUN|Hole|Black Hole|2500|0e0c18|9650ff
+SUN|Royal|King Sol|3000|ffc832|e22846
+SUN|VIPNova|Supernova|0|ff78f0|7850ff
+SUN|VIPDragon|Dragon Sun|0|de342c|ffb028

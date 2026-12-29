@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video robot</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="door"><h1>Video robot</h1><p class="by">for Don't Melt!</p>
+<form method="post" class="card"><input type="hidden" name="do" value="{{ 'password' if new else 'login' }}">
+{% if new %}<h2>Choose a password</h2><p>You need it to get in from now on. Nobody can look it up for you, so keep it somewhere.</p>{% else %}<h2>Log in</h2>{% endif %}
+{% if problem %}<p class="bad" role="alert">{{ problem }}</p>{% endif %}
+<label>Password<input type="password" name="password" required autofocus autocomplete="{{ 'new-password' if new else 'current-password' }}" {% if new %}minlength="8"{% endif %}></label>
+<button>{{ 'Save' if new else 'Log in' }}</button></form></main></body></html>
