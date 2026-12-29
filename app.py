@@ -33,6 +33,14 @@ def home():
     if 'password' not in s: return render_template('door.html', new=True)
     if not inside(): return render_template('door.html', new=False)
     return render_template('page.html', **view())
+@app.get('/privacy') # Google asks for this page before it lets the app go live
+def privacy(): return """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy</title><link rel="stylesheet" href="/static/style.css"><main><h1>Privacy policy</h1><section class="card">
+<p>Video robot is a private tool. Only its owner uses it, to post videos about the Roblox game Don't Melt! to the owner's own YouTube channel and TikTok account.</p>
+<p><b>What it uses.</b> With the owner's permission it uses YouTube API Services to upload videos to the owner's channel and to read the channel's name and those videos' views, likes and comment counts.</p>
+<p><b>What it keeps.</b> The sign-in given by Google, the channel's name, and the list of posted videos with their numbers. They are stored on the robot's own server, hosted by Railway, and used only to post videos and decide what to make next.</p>
+<p><b>Who gets it.</b> Nobody. It is not sold, shared or used for ads. It collects nothing about visitors or viewers. One cookie keeps the owner logged in.</p>
+<p><b>Removing it.</b> Disconnect YouTube on the robot's page deletes the sign-in. Access can also be removed at <a href="https://myaccount.google.com/permissions">Google's permissions page</a>. Deleting the server's storage deletes everything.</p>
+<p>See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Questions go to the support email shown on the Google sign-in screen.</p></section></main></html>"""
 @app.get('/status')
 def status():
     if not inside(): abort(403)
